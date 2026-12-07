@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>TrafficLab</AssemblyName>
+    <RootNamespace>TrafficLab</RootNamespace>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 独立版のエントリポイントと開発テストを除き、同じデザイナーを使う。 -->
+    <Compile Include="../Desktop/*.cs"
+      Exclude="../Desktop/Program.cs;../Desktop/*Tests.cs;../Desktop/WarehouseDemo.cs;../Desktop/TranslationScreenshots.cs" />
+    <ProjectReference Include="../../../../shared/src/TrafficLab/src/Core/TrafficLab.Core.csproj" />
+    <InternalsVisibleTo Include="TrafficNode" />
+    <EmbeddedResource Include="../../../../docs/traffic-node-standalone.md" LogicalName="TrafficLab.NodeBundle.guide" />
+    <EmbeddedResource Include="../../../../LICENSE" LogicalName="TrafficLab.NodeBundle.kawattayo" />
+    <EmbeddedResource Include="../../licenses/SharpSnmpLib-MIT.txt;../../licenses/dotnet-runtime-LICENSE.txt;../../licenses/dotnet-runtime-NOTICES.txt;../../licenses/dotnet-windowsdesktop-LICENSE.txt"
+      LogicalName="TrafficLab.NodeBundle.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../../../shared/src/TrafficLab/src/Core/MessageCodec.cs" LogicalName="TrafficLab.CodeGen.MessageCodec.cs" />
+    <EmbeddedResource Include="../../ProtocolExample.tlproto.json" LogicalName="TrafficLab.ProtocolExample.json" />
+    <EmbeddedResource Include="../../general-ja-en.csv;../../technical-ja-en.csv;../../english-to-code.csv"
+      LogicalName="TrafficLab.Dictionary.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../Desktop/Codegen/*" LogicalName="TrafficLab.CodeGen.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

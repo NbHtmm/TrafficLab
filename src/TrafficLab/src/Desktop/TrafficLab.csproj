@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <RootNamespace>TrafficLab</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../shared/src/TrafficLab/src/Core/TrafficLab.Core.csproj" />
+    <EmbeddedResource Include="../../../../docs/traffic-node-standalone.md" LogicalName="TrafficLab.NodeBundle.guide" />
+    <EmbeddedResource Include="../../../../LICENSE" LogicalName="TrafficLab.NodeBundle.kawattayo" />
+    <EmbeddedResource Include="../../licenses/SharpSnmpLib-MIT.txt;../../licenses/dotnet-runtime-LICENSE.txt;../../licenses/dotnet-runtime-NOTICES.txt;../../licenses/dotnet-windowsdesktop-LICENSE.txt"
+      LogicalName="TrafficLab.NodeBundle.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../../../shared/src/TrafficLab/src/Core/MessageCodec.cs" LogicalName="TrafficLab.CodeGen.MessageCodec.cs" />
+    <EmbeddedResource Include="../../ProtocolExample.tlproto.json" LogicalName="TrafficLab.ProtocolExample.json" />
+    <EmbeddedResource Include="../../general-ja-en.csv;../../technical-ja-en.csv;../../english-to-code.csv"
+      LogicalName="TrafficLab.Dictionary.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Codegen/*" LogicalName="TrafficLab.CodeGen.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
