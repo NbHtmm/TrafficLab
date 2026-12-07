@@ -40,9 +40,12 @@ internal static class ProtocolDocumentTests
         var wide = codec.Read(stream).Values;
         Expect(!wide.ContainsKey("text.size") && wide["wide.identifier"] == second["wide.identifier"], "inactive fields omitted");
         Expect(codec.Read(stream).Values.Count == 1 && codec.Read(stream) == null, "unmatched selector and EOF");
-        Reject(json.Replace("\"version\": 1", "\"version\": 999", StringComparison.Ordinal));
-        Reject(json.Replace("\"version\": 1", "\"version\": 1, \"version\": 1", StringComparison.Ordinal));
-        Reject(json.Replace("\"version\": 1", "\"version\": 1, \"unexpected\": true", StringComparison.Ordinal));
+        using var document = JsonDocument.Parse(json);
+        int version = document.RootElement.GetProperty("version").GetInt32();
+        string marker = $"\"version\": {version}";
+        Reject(json.Replace(marker, "\"version\": 999", StringComparison.Ordinal));
+        Reject(json.Replace(marker, marker + ", " + marker, StringComparison.Ordinal));
+        Reject(json.Replace(marker, marker + ", \"unexpected\": true", StringComparison.Ordinal));
         Reject(json.Replace("\"bits\": 100", "\"bits\": 99", StringComparison.Ordinal));
         Reject(json.Replace("\"field\": \"kind\"", "\"field\": \"missing\"", StringComparison.Ordinal));
         Reject(json.Replace("\"type\": \"packedClock\"", "\"type\": \"textReport\"", StringComparison.Ordinal));
