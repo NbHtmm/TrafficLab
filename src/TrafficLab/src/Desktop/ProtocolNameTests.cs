@@ -25,7 +25,12 @@ internal static class ProtocolNameTests
     {
         var sample = Sample();
         string json = ProtocolDocument.Write(sample);
-        Expect(json.Contains("\"version\": 2") && json.Contains("状態報告"), "v2 Japanese JSON");
+        // 名前だけなら v2。可変長を併用した既存サンプルは、その機能に必要な版を優先する。
+        var named = new MessageFormat { Name = "named", Names = sample.Single(f => f.Name == "status").Names,
+            Fields = [new() { Name = "value", Bits = 8 }] };
+        string namesOnly = ProtocolDocument.Write([named]);
+        Expect(namesOnly.Contains("\"version\": 2") && namesOnly.Contains("状態報告"), "v2 Japanese JSON");
+        Expect(json.Contains("状態報告"), "Japanese names with advanced format features");
         Expect(ProtocolDocument.Write(ProtocolDocument.Parse(Format.Utf8.GetBytes(json))) == json, "metadata round trip");
         var dictionary = NameDictionary.Parse("japanese,english\r\n\"受信\",\"Receive\"\r\n\"型\",\"Type, Format\"\r\n", false);
         var aliases = NameDictionary.Parse("english,code\r\nReceive,Rcv\r\n", true);
