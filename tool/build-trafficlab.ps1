@@ -7,8 +7,9 @@ $source = Join-Path $root 'src/TrafficLab'
 $build = Join-Path $root ('build/trafficlab-' + [Guid]::NewGuid().ToString('N'))
 $desktop = Join-Path $build 'desktop'
 $worker = Join-Path $build 'worker'
-if (!$OutputDirectory) { $OutputDirectory = Join-Path $root 'bin/tools/TrafficLab' }
+if (!$OutputDirectory) { $OutputDirectory = Join-Path $root 'build/publish' }
 $OutputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
+if (Test-Path -LiteralPath $OutputDirectory) { throw "未作成の出力先を指定してください: $OutputDirectory" }
 
 # dotnet prints localized messages as UTF-8. Decode the piped output as UTF-8 so a non-UTF-8 console does not
 # show garbled text, then give the caller its code page back.
@@ -28,5 +29,8 @@ Copy-Item -LiteralPath (Join-Path $worker 'TrafficNode.exe') -Destination $Outpu
 Get-ChildItem -LiteralPath (Join-Path $source 'licenses') -File |
     ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $licenses -Force }
 Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination (Join-Path $licenses 'Kawattayo-LICENSE.txt') -Force
-Copy-Item -LiteralPath (Join-Path $source 'PROTOCOL-JSON.md') -Destination $OutputDirectory -Force
+foreach ($file in 'PROTOCOL-JSON.md','ProtocolExample.tlproto.json','ProtocolNamedExample.tlproto.json') {
+    Copy-Item -LiteralPath (Join-Path $root ('shared/docs/' + $file)) -Destination $OutputDirectory
+}
+Copy-Item -LiteralPath (Join-Path $root 'docs/user') -Destination (Join-Path $OutputDirectory 'docs') -Recurse
 Write-Output $OutputDirectory

@@ -1,4 +1,4 @@
-﻿# Windows x64 の単独アセットを作る。公開は行わない。
+# Windows x64 の単独アセットを作る。公開は行わない。
 param([string]$OutputPath)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -11,7 +11,7 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $entries = [ordered]@{
     'TrafficNode.exe' = Join-Path $publish 'TrafficNode.exe'
-    '使い方.md' = Join-Path $root 'docs/traffic-node-standalone.md'
+    '使い方.md' = Join-Path $root 'docs/user/traffic-node.md'
     'LICENSE.txt' = Join-Path $root 'LICENSE'
 }
 foreach ($name in 'SharpSnmpLib-MIT.txt','dotnet-runtime-LICENSE.txt','dotnet-runtime-NOTICES.txt','dotnet-windowsdesktop-LICENSE.txt') {
