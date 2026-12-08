@@ -19,7 +19,15 @@ Windows x64、.NET 10 SDK、PowerShell 7 が必要です。TrafficLabとTrafficN
 
 ```powershell
 pwsh -File tests/Run-Tests.ps1
-pwsh -File tool/build-trafficlab.ps1 -OutputDirectory build/publish
+pwsh -File tool/build-trafficlab.ps1
 ```
 
-出力先には未作成のフォルダーを指定してください。他アプリのリポジトリは不要です。共通コードは `shared` の固定コミットを使用します。
+TrafficLab 一式は `publish/TrafficLab/` に出力します。単体の TrafficNode ZIP は `pwsh -File tool/package-traffic-node.ps1` で `publish/TrafficNode_Windows_x64.zip` に生成します。一式の出力先は未作成のフォルダーを指定してください。他アプリのリポジトリは不要です。共通コードは `shared` の固定コミットを使用します。
+
+### 出力先
+
+- 各プロジェクトの `build/`：復元・コンパイル時の中間ファイル。リポジトリ直下の `build/` は試験や配布パッケージ組み立ての作業領域にも使用します。
+- 各プロジェクトの `bin/`：通常ビルドの EXE・DLL。
+- `publish/`：配布物。配布スクリプトはリポジトリ直下に出力します。`dotnet publish` を直接実行した場合は、対象プロジェクト直下の `publish/<構成>/<フレームワーク>/<RID>/` に出力します（RID 未指定時は RID の階層なし）。出力先は明示指定で変更できます。
+
+生成物は Git に登録しません。

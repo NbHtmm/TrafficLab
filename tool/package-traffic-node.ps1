@@ -3,7 +3,7 @@ param([string]$OutputPath)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (!$OutputPath) { $OutputPath = Join-Path $root 'build/TrafficNode_Windows_x64.zip' }
+if (!$OutputPath) { $OutputPath = Join-Path $root 'publish/TrafficNode_Windows_x64.zip' }
 $OutputPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 $publish = Join-Path $root ('build/traffic-node-publish-' + [Guid]::NewGuid().ToString('N'))
 & (Join-Path $PSScriptRoot 'publish-traffic-node.ps1') -OutputDirectory $publish

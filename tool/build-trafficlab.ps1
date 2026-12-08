@@ -7,7 +7,7 @@ $source = Join-Path $root 'src/TrafficLab'
 $build = Join-Path $root ('build/trafficlab-' + [Guid]::NewGuid().ToString('N'))
 $desktop = Join-Path $build 'desktop'
 $worker = Join-Path $build 'worker'
-if (!$OutputDirectory) { $OutputDirectory = Join-Path $root 'build/publish' }
+if (!$OutputDirectory) { $OutputDirectory = Join-Path $root 'publish/TrafficLab' }
 $OutputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $OutputDirectory) { throw "未作成の出力先を指定してください: $OutputDirectory" }
 
